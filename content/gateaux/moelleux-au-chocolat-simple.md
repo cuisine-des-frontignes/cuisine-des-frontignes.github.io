@@ -1,5 +1,5 @@
 +++
-title       = "Gâteau simple au chocolat type brownie"
+title       = "Moelleux au chocolat simple"
 date        = 2026-11-01
 
 [taxonomies]

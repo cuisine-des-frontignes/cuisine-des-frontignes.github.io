@@ -12,7 +12,7 @@ Mélanger dans un grand saladier :
 
 - **300 g de viande hachée** (bœuf, veau, porc, agneau…)  
 
-- **1 petit oignon et 2 gousses d’ail** préalablement revenus à la poêle après avoir été hachés finement  
+- **1 petit oignon et 1 gousse d’ail** préalablement revenus à la poêle (une fois cuits, les hacher finement)  
 
 - **1 bouquet d’herbes** (persil, romarin, thym…) haché finement (ne pas lésiner sur la quantité pour qu’on les sente après cuisson)  
 
