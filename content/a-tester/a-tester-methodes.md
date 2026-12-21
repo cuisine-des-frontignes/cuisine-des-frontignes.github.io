@@ -14,3 +14,5 @@ date  = 2026-05-02
 - Ajouter des graines de lin moulues dans une vinaigrette : cela ajoute du goût et permet une meilleure émulsion.
 
 - Tarte soleil qui fait un petit effet (méthode facile Feta p. 100)
+
+- utiliser davantage la moutarde avec des viandes, pour laquer, mariner, déglacer... : voir Régal HS32, p. 24
