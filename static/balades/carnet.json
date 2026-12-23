@@ -1,5 +1,50 @@
 [
   {
+    "id": "7d68d94c-4828-4548-9da2-daffc217e479",
+    "name": "Calem",
+    "lat": 42.97831,
+    "lng": 0.705871,
+    "r": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "note": "Calem depuis Moncaup : la balade devient vraiment agréable une fois qu'on est sortis des bois qui surplombent le village. Très curieuse végétation de pins sur la lherzolite. Le sommet n'est pas fou, avec la piste qui arrive (table de pique-nique). Mais il y a un petit ressaut plus bas très joli, à l'esthétique nipponisante. Parfois des vaches cependant qui entravent le repos par leurs bouses et leurs déambulations."
+  },
+  {
+    "id": "c39f71fb-4648-4fb1-b3ff-f1d1ccc1111f",
+    "name": "Saut de Molieres",
+    "lat": 42.626653,
+    "lng": 0.763208,
+    "r": [
+      1,
+      4,
+      1,
+      3,
+      1,
+      4
+    ],
+    "note": "Agréable balade rafraichissante en été. En se garant à l'Espitau de Vielha, on peut aller, par un chemin à plat puis en légère montée, jusqu'à la cascade du Saut de Molieres, très fraîche et qui coule bien même en août. Il y a de nombreux endroits pour se poser tranquille en bord de rivière. "
+  },
+  {
+    "id": "fc183c21-2b78-4abc-9e87-df19670c2a8e",
+    "name": "Tuc de Molieres",
+    "lat": 42.626924,
+    "lng": 0.763048,
+    "r": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "note": "Un 3000 accessible. Balade depuis l'Espitau de Vielha, d'abord à plat, puis, après la cascade, uniquement dans des portions casse-pattes et de la rocaille. Très beau et sauvage tout du long. Les derniers mètres avant le col de Molieres sont vraiment techniques et demandent un peu d'escalade, ne pas y aller avec n'importe qui !"
+  },
+  {
     "id": "36db4561-3b7d-44fe-80b4-d506380df15d",
     "name": "Circuit des houx et d'Herbe Soulette",
     "lat": 42.892123,
