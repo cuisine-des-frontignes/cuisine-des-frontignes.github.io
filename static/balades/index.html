@@ -175,6 +175,15 @@ function lock(on){
 }
 async function github(url,token,body){
  const res=await fetch(api+url,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',redirect:'error',credentials:'omit',body:body?JSON.stringify(body):undefined});
+ if(res.status===403){
+  const detail=await res.json().catch(()=>({}));
+  const err=Error('403');
+  err.operation=body?'Publication':url==='/user'?'Connexion':'Lecture du carnet';
+  err.reason=String(detail.message||'').replace(/github_pat_[a-z0-9_]+/gi,'[masqué]').slice(0,300);
+  err.limited=res.headers.get('x-ratelimit-remaining')==='0'||/rate limit/i.test(err.reason);
+  err.writing=!!body;
+  throw err
+ }
  if(!res.ok)throw Error(String(res.status));return res.json()
 }
 async function read(token){
@@ -183,7 +192,15 @@ async function read(token){
  return {revision:file.sha,rows:clean(JSON.parse(new TextDecoder().decode(bytes)))}
 }
 function report(err){
- msg(({'401':'Jeton refusé ou expiré.','403':'Accès refusé. Vérifiez le dépôt et la permission Contents en écriture.','404':'Dépôt ou fichier inaccessible.','409':'La version en ligne a changé. Exportez votre brouillon avant de recharger.','422':'GitHub a refusé la mise à jour. Vérifiez la version du carnet.'})[err.message]||'Opération non confirmée. Vérifiez la connexion et la version en ligne.')
+ if(err.message==='403'){
+  const cause=err.limited?'Limite temporaire de GitHub atteinte. Réessayez plus tard.':
+   /resource not accessible|write access|permission/i.test(err.reason)?
+   'Vérifiez que le jeton autorise le dépôt cuisine-des-frontignes.github.io et que Contents est réglé sur Read and write.':
+   'GitHub a refusé la demande.';
+  msg(err.operation+' (403) — '+cause+(err.writing?' Votre brouillon reste enregistré dans ce navigateur.':'')+(err.reason?'\nGitHub — '+err.reason:''));
+  return
+ }
+ msg(({'401':'Jeton refusé ou expiré.','404':'Dépôt ou fichier inaccessible.','409':'La version en ligne a changé. Exportez votre brouillon avant de recharger.','422':'GitHub a refusé la mise à jour. Vérifiez la version du carnet.'})[err.message]||'Opération non confirmée. Vérifiez la connexion et la version en ligne.')
 }
 $('#more').onclick=()=>{msg(dirty?'Brouillon enregistré sur cet appareil, en attente de publication.':'');menu.showModal()};
 $('#close').onclick=()=>menu.close();
