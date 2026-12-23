@@ -1,5 +1,20 @@
 [
   {
+    "id": "17ed9d0e-a257-43c1-a505-f65aaabdfc0b",
+    "name": "Pic de l'Oudérou",
+    "lat": 42.899426,
+    "lng": 0.615397,
+    "r": [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    "note": "Agréable balade depuis Binos. On monte dans le village puis on prend à gauche. Le début est raide mais ensuite c'est plus facile. Pas mal de vues ouvertes dans la montée. Il faut tourner à droite lorsqu'on voit le col. Là, la vue s'ouvre. Puis on monte au sommet. On peut le traverser et descendre par la Rouère de Binos, jolie arête. Une boucle est possible pour revenir à Binos. Le sentier peut être un peu perdu à la fin, être vigilant."
+  },
+  {
     "id": "7d68d94c-4828-4548-9da2-daffc217e479",
     "name": "Calem",
     "lat": 42.97831,
