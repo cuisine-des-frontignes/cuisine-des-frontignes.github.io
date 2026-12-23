@@ -1,5 +1,20 @@
 [
   {
+    "id": "36db4561-3b7d-44fe-80b4-d506380df15d",
+    "name": "Circuit des houx et d'Herbe Soulette",
+    "lat": 42.892123,
+    "lng": 0.886955,
+    "r": [
+      3,
+      4,
+      2,
+      3,
+      3,
+      3
+    ],
+    "note": "Depuis le parking au bout de la route forestière de Rouech, suivre les panneaux indiqués \"itinéraire de découverte\". Cela fait une belle boucle d'environ 4h, sans se presser. Si on monte en commençant par Herbe Soulette, on passe ensuite sous le massif de la Calabasse et on rejoint le bois du Taus (plein de houx rouges en arbres, très beau et surprenant), puis on atteint un vallon avec des cabanes éparses avant de redescendre. Itinéraire varié et très beau."
+  },
+  {
     "id": "pain-de-sucre-vignaut",
     "name": "Pain de Sucre depuis Vignaut",
     "lat": 43.01445,
