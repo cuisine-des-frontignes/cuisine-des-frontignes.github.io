@@ -86,3 +86,10 @@ dialog{padding:16px}.actions .primary{margin-left:0}.toolbar .btn{font-size:13px
 @media(max-width:420px){.controls #backup{display:none}.logo{width:71px}h1{font-size:21px}.tagline{font-size:13px}.count{display:block}.intro{display:block}.choice button{padding-inline:6px}}
 @media(max-width:375px){.field{flex-wrap:wrap}.field input{width:calc(100% - 32px)}.choice{width:100%}.choice button{flex:1}.field{padding:5px 8px}.tagline{font-size:12px}.logo{width:61px}}
 @media(max-width:560px){dialog .actions{position:sticky;bottom:-16px;background:var(--paper);padding:10px 0}.actions .btn{font-size:12px;padding:8px}.actions #discard{width:100%;order:3;border:0;padding:3px}input[type=search]{min-height:40px}}
+header .wrap{min-height:0;padding:5px 0}
+.logo{width:125px;height:63px}
+h1{font-size:clamp(25px,2.4vw,32px)}
+.brand{gap:14px}
+.tagline{font-size:15px;margin-top:3px}
+@media(max-width:660px){.logo{width:84px;height:51px}.brand{gap:6px}h1{font-size:21px}.tagline{font-size:13px}}
+@media(max-width:375px){.logo{width:67px}h1{font-size:18px}.tagline{font-size:12px}}

@@ -7,7 +7,16 @@ const seasons={printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'
 const title='Cuisine des Frontignes',repo='cuisine-des-frontignes/cuisine-des-frontignes.github.io';
 const icons={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',right:'M9 5l7 7-7 7',more:'M4 12h.2M12 12h.2M20 12h.2',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',close:'M5 5l14 14M5 19 19 5',leaf:'M20 3C17 8 4 3 4 14c0 8 19 10 16-11ZM2 22l12-11',pan:'M3 16h18M4 16a8 8 0 0 1 16 0M12 8V5M10 5h4M2 19h20',pen:'M4 16 16 4l4 4L8 20H4zM13 7l4 4'};
 const ico=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='more'?3.6:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
-const pic=i=>'<span aria-hidden="true" class="art pic'+i+'"></span>';
+const details=[0,1,2,3].map(i=>'details'+i+'.css');
+const pic=i=>{
+ if(i>=15&&!offline){
+  const sheet=details[Math.floor((i-15)/16)];
+  if(!document.getElementById(sheet)){
+   const link=document.createElement('link');link.rel='stylesheet';link.id=sheet;link.href='/livre/'+sheet;document.head.append(link)
+  }
+ }
+ return '<span aria-hidden="true" class="art pic'+i+'"></span>';
+};
 async function getText(url){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw Error('Chargement impossible.');return res.text()}
 let data;
 try{
@@ -20,13 +29,58 @@ const articleText=html=>new DOMParser().parseFromString(html,'text/html').body.t
 for(const r of recipes){r.plain=articleText(r.html);r.search=norm(r.title+' '+r.plain)}
 const name=i=>i===14?'À tester':data[i].name;
 const alpha=(a,b)=>a.title.localeCompare(b.title,'fr',{sensitivity:'base'});
-const artTerms=['romarin','citron','pomme(?!s? de terre)','poire','figue','ail','echalote','oignon','poireau','badiane|anis etoile','thym','sauge','carotte','noix','noisette','champignon|cepe','courge|potiron|potimarron|butternut'];
+const motifs=[
+ 'citron(?!s? vert)','pomme(?!s? de terre)|pommes? vertes?','poire','figue',
+ 'ail(?! des ours)','echalote','oignon','poireau',
+ 'badiane|anis etoile','thym','sauge','carotte',
+ 'noix(?! de)|cerneaux? de noix','noisette','champignon|cepe','courge|potiron|potimarron|butternut|jack be little',
+ 'romarin','morille','asperge','radis','orange','citrons? vert|lime','fenouil','panais',
+ 'tomate','courgette','petits? pois','epinard','celeri','cebette','persil|persillade','ail des ours',
+ 'pistache','pecan','coing','nectarine','banane','ananas','coco','chocolat',
+ 'cannelle','vanille|vanillee','miel','oeuf','beurre','parmesan','feta','yaourt|delta|labneh',
+ 'lentille','riz|arancini|risotto','ble|epeautre','farine','feuilletee','pain|focaccia','cidre','huile d.olive',
+ 'vinaigre','soja','cafe','poisson blanc|lingue|cabillaud|colin','saucisse|rougail','laurier','poivre','pancake'
+].map(term=>new RegExp('\\b(?:'+term+')s?\\b'));
+const otherMotifs=[
+ [6,/\b(patates?|pommes? de terre|pommes anna|frites)\b/],
+ [4,/\btruites?\b/],[5,/\baubergines?\b/],[3,/\bpoulet roti\b/],
+ [0,/\b(houm+m?ous|guacamole)\b/],[12,/\bpanna cotta\b/]
+];
 function illustration(r){
- const test=(t,s)=>new RegExp('\\b(?:'+t+')s?\\b').test(norm(s));
- for(const source of [r.title,...(r.md.match(/\*\*[^*]+\*\*/g)||[]).slice(0,6),r.plain]){
-  const i=artTerms.findIndex(t=>test(t,source));if(i>=0)return i+15
+ if(r.cat===14)return 14;
+ // Certains titres demandent une lecture culinaire plutôt que littérale.
+ const suggestions={
+ 'pommes-anna':6,'risotto-de-poireaux':22,'soupe-butternut-epices-douces':55,
+ 'gateau-bananes-chocolat':51,'panna-cotta':56,'soupe-butternut-miel-thym':57,
+ 'blanquette-de-veau':2,'boeuf-en-daube':76,'garbure-au-confit-de-canard':2,
+ 'cotes-de-porc-au-four':13,'marinade-ete-pour-viande':15,'blancs-de-poulet-entiers-au-four':70,
+ 'chutney-aux-oignons-rouges':71,'vinaigrette-yaourt-citronne':15,'pate-brisee':59,
+ 'pate-a-focaccia':65,'dessert-tres-simple-au-delta':57,'carottes-a-la-badiane':23,
+ 'compote-de-pommes':16,'ratatouille':5,'dhal-lentilles-corail':63,'caviar-aubergines':5,
+ 'poulet-rendang':2,'soupe-potimarron-carotte-orange':26,'poisson-radis-cebettes':34,
+ 'sauce-champignons-lardons-creme':29,'omelette-cebettes':44,'bouillon-de-legumes':76
+ };
+ const preferred=suggestions[r.url.split('/')[2]];
+ if(typeof preferred==='number')return preferred;
+ const title=norm(r.title),body=norm(r.plain);
+ const named=otherMotifs.find(([,test])=>test.test(title));
+ const accent=[8,17,31,33,34,35,16,29,30,39,36,37,5,21,32,12,22,18,19,10,26,27,40,41,46,54,57,38,48,20,11,45,25,24,0,9,55,62];
+ const indices=[...new Set([...accent,...motifs.keys()])];
+ const pick=(source,skip=[])=>indices.find(i=>!skip.includes(i)&&motifs[i].test(source));
+ const specific=pick(title,[43,44,55,62]);
+ if(specific!==undefined)return specific+15;
+ if(named)return named[0];
+ const direct=pick(title);
+ if(direct!==undefined)return direct+15;
+ const strong=norm((r.md.match(/\*\*[^*]+\*\*/g)||[]).join(' '));
+ for(const source of [strong,body]){
+  const hits=indices.filter(i=>motifs[i].test(source)&&![44,55,62].includes(i));
+  if(hits.length){
+   const seed=[...r.path].reduce((a,c)=>a+c.charCodeAt(0),0);
+   return 15+hits[seed%Math.min(hits.length,4)]
+  }
  }
- return r.cat
+ return otherMotifs.find(([,test])=>test.test(body))?.[0]??(r.cat===3?13:r.cat)
 }
 const storage={get(k){try{return localStorage.getItem('frontignes.cuisine.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('frontignes.cuisine.'+k,v);return true}catch{return false}},remove(k){try{localStorage.removeItem('frontignes.cuisine.'+k)}catch{}}};
 let token='',current=null,category=-1,wake=null,cooking=false,font=Math.min(36,Math.max(16,Number(storage.get('font'))||23)),busy=false;
@@ -37,7 +91,7 @@ function move(path,replace=false){
  draw();scrollTo(0,0)
 }
 function header(){
- return '<header><div class="wrap row"><a class="brand" href="'+href('/')+'"><span class="art logo"></span><div><h1>'+title+'</h1><p class="tagline">Bibliothèque culinaire privée</p></div></a><div class="controls">'+(offline?'<small>Hors ligne</small>':'<button id="backup" class="btn" aria-label="Télécharger mon livre de cuisine" title="Télécharger le livre de cuisine">'+ico('save')+'<span class="saveLabel">Télécharger le livre</span></button><button id="manage" class="icon" title="Gestion des recettes" aria-label="Gestion des recettes">'+ico('more')+'</button>')+'</div></div></header>'
+ return '<header><div class="wrap row"><a class="brand" href="'+href('/')+'"><span class="art logo"></span><div><h1>'+title+'</h1><p class="tagline">Bibliothèque culinaire privée</p></div></a><div class="controls">'+(offline?'<small>Hors ligne</small>':'<button id="manage" class="icon" title="Gestion des recettes" aria-label="Gestion des recettes">'+ico('more')+'</button>')+'</div></div></header>'
 }
 const crumbs=(tail='')=>'<nav class="crumb"><a href="'+href('/')+'">Accueil</a>'+ico('right')+tail+'</nav>';
 const when=r=>r.seasons.length===4?'Toute l’année':r.seasons.map(s=>seasons[s]).join(' · ');
@@ -129,7 +183,7 @@ function draw(){
   $('#query').oninput=search;
   all('[data-mode]').forEach(b=>b.onclick=()=>{all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));search();$('#query').focus()});search()
  }
- if(!offline){$('#manage').onclick=manage;$('#backup').onclick=backup}
+ if(!offline){$('#manage').onclick=manage}
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.closest('dialog'))return;
@@ -158,16 +212,17 @@ function download(bytes,filename,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 async function backup(){
+ if(!token)return;
  popup('Mon livre de cuisine','<p>Préparation de la sauvegarde…</p>');
  try{
  if(!window.fflate)await lib('archive');
- const [style,art,js]=await Promise.all(['style.css','art.css','app.js'].map(x=>getText('/livre/'+x)));
+ const [style,art,js,...illustrations]=await Promise.all(['style.css','art.css','app.js',...details].map(x=>getText('/livre/'+x)));
  const zip={};const add=(name,body)=>{zip[name]=fflate.strToU8(body)};
  for(const c of data){
   add('Recettes'+c.url+'_index.md',c.index);
   for(const item of c.items)add('Recettes/'+item.path,item.md)
  }
- const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuisine des Frontignes</title><style>'+style+art+'</style></head><body><div id="app"></div><script type="application/json" id="catalogue">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+ const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuisine des Frontignes</title><style>'+style+art+illustrations.join('')+'</style></head><body><div id="app"></div><script type="application/json" id="catalogue">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
  add('Cuisine des Frontignes.html',html);
  add('Lire le livre.txt','Après avoir extrait le ZIP, ouvrez « Cuisine des Frontignes.html » dans un navigateur. Les illustrations, les recherches et les liens internes fonctionnent hors connexion. Les liens externes nécessitent Internet.\n\nLes fichiers originaux de chaque fiche sont rangés par rubrique dans Recettes. Ils se lisent avec un simple éditeur de texte. Les fichiers _index.md donnent les titres des rubriques.\n\nSauvegarde des fiches publiées affichées au '+today()+'. Les brouillons locaux restent dans le navigateur.');
  download(fflate.zipSync(zip,{level:6}),'Cuisine-des-Frontignes-'+today()+'.zip','application/zip');
@@ -193,12 +248,12 @@ function drafts(){try{return JSON.parse(storage.get('drafts')||'{}')}catch{retur
 function manage(){
  const logged=!!token;
  const pending=Object.entries(drafts());
- popup('Mon livre de cuisine','<div class="stack"><button id="zip" class="btn">'+ico('save')+' Télécharger le livre et les fichiers Markdown</button>'+
- (logged?'<button id="new" class="btn primary">＋ Ajouter une recette</button>'+(current?'<button id="change" class="btn">'+ico('pen')+' Modifier cette fiche</button>':'<p class="notice">Pour modifier une recette, ouvrez sa fiche puis cliquez sur « Modifier ».</p>')+
+ popup('Mon livre de cuisine','<div class="stack">'+
+ (logged?'<button id="zip" class="btn">'+ico('save')+' Télécharger le livre et les fichiers Markdown</button><button id="new" class="btn primary">＋ Ajouter une recette</button>'+(current?'<button id="change" class="btn">'+ico('pen')+' Modifier cette fiche</button>':'<p class="notice">Pour modifier une recette, ouvrez sa fiche puis cliquez sur « Modifier ».</p>')+
  pending.map(([k,d])=>'<button class="btn resume" data-key="'+esc(k)+'">Reprendre le brouillon · '+esc(d.title||'Sans titre')+'</button>').join('')+
  '<button id="logout" class="btn">Quitter le mode édition</button>':
  '<p>Édition réservée au propriétaire</p><details class="notice"><summary>Première connexion</summary><p>Dans les <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">paramètres de votre jeton GitHub</a>, autorisez le dépôt <b>cuisine-des-frontignes.github.io</b>. Dans « Add permissions », cochez « Contents », puis choisissez « Read and write ».</p></details><label>Jeton personnel GitHub<input type="password" id="token" autocomplete="off" spellcheck="false"></label><small>Le jeton est transmis uniquement à GitHub. Il reste en mémoire jusqu’au rechargement ou à la déconnexion.</small><button class="btn primary" id="login">Ouvrir le mode édition</button>')+'</div>');
- $('#zip').onclick=backup;
+ if(logged)$('#zip').onclick=backup;
  if(logged){
  $('#new').onclick=()=>editor(null);
  if(current)$('#change').onclick=()=>editor(current);
