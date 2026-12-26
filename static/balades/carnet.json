@@ -1,0 +1,227 @@
+[
+  {
+    "id": "7aac9beb-8cab-40cc-a9fb-2c43f9191b52",
+    "name": "Pic du Gar depuis Bezins",
+    "lat": 42.931942,
+    "lng": 0.692141,
+    "r": [
+      3,
+      2,
+      4,
+      4,
+      3,
+      4
+    ],
+    "note": "Le pic du Gar version classique. Cela fait bien longtemps que je ne l'ai pas fait, tiens..."
+  },
+  {
+    "id": "15e74a6c-72f9-494e-b060-b78faa9afdd3",
+    "name": "Pic du Gar depuis le bout de la piste",
+    "lat": 42.963669,
+    "lng": 0.692853,
+    "r": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      3
+    ],
+    "note": "Le pic du Gar version facile, en partant du bout de la piste. C'est raide raide jusqu'à la sortie de la forêt, mais court. On est au sommet en 45mn si on ne lambine pas trop. La balade en forêt est moyenne, mais dès qu'on sort dans la clairière allongée, c'est très joli."
+  },
+  {
+    "id": "4f501d36-f1d3-4250-9e89-99054c0dd023",
+    "name": "Boucle d'Arguenos",
+    "lat": 42.970496,
+    "lng": 0.724584,
+    "r": [
+      2,
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "note": "Sympathique boucle depuis Arguenos, par les petites routes rurales désertes qui mènent aux fermes, entre les champs de vache, puis retour par la forêt."
+  },
+  {
+    "id": "4cadbdfd-94bd-45ea-a925-075a0dc37693",
+    "name": "Magnouet",
+    "lat": 42.988392,
+    "lng": 0.646638,
+    "r": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "note": "Montée au Magnouet depuis Mont-de-Galié. Quand on arrive à l'antenne, prolonger dans le bois tout droit pour arriver au décollage de parapente. Il y a aussi la \"fusée\". A part cela, la balade n'a pas grand intérêt."
+  },
+  {
+    "id": "a6e96b5d-f5f3-454a-bfea-15ff0d079564",
+    "name": "Herbe Rouge",
+    "lat": 42.975412,
+    "lng": 0.58454,
+    "r": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "note": "Sommet d'Herbe Rouge, réalisable depuis la piste au-dessus de Troubat ou depuis Thèbe avec un peu plus de dénivelé. Le début n'est pas terrible, avec la montée dans la vieille carrière. Mais la suite, dès qu'on débouche sur la crête, est bien plus belle. Belles vues très adaptées au pique-nique en haut."
+  },
+  {
+    "id": "3e07c23e-5bfc-4f5f-a00c-bc1154fd8cb0",
+    "name": "Au pied de Mayroue",
+    "lat": 42.959575,
+    "lng": 0.602533,
+    "r": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    "note": "Agréable balade, quasiment à plat dans la forêt. On peut se garer vers le bout de la route facilement. En allant tout droit, on est dans une belle forêt, avec de vieux murs en pierre sèche, quelques ruines, une clairière au bout. Très adapté pour qui marche peu. "
+  },
+  {
+    "id": "583088ed-0027-49e3-bfd1-c4f92343fc38",
+    "name": "Boucle du plateau des Frontignes",
+    "lat": 42.985082,
+    "lng": 0.663784,
+    "r": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    "note": "La boucle traditionnelle des Frontignes : aller à Antichan par le chemin qui passe par la chapelle de Bruissan et revenir par le chemin du lavoir, ou l'inverse."
+  },
+  {
+    "id": "4b628c65-512a-4f81-9412-8f4a04e3e998",
+    "name": "Tarride",
+    "lat": 42.985136,
+    "lng": 0.663686,
+    "r": [
+      2,
+      1,
+      3,
+      1,
+      2,
+      1
+    ],
+    "note": "De la maison, monter à la chapelle Sainte-Auraille, puis prendre le chemin qui monte. Il faut mettre un peu les mains pour escalader. Monter au Tarride en le contournant par la gauche. On peut redescendre par derrière pour arriver au-dessus de Lourde."
+  },
+  {
+    "id": "ad5f3a3d-cf19-4b00-b102-eb1dd2161b92",
+    "name": "La boucle de Notre-Dame-de-Bien",
+    "lat": 42.984385,
+    "lng": 0.660216,
+    "r": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "note": "Agréable boucle en partant de la maison, ou du centre de Lourde pour s'avancer. Prendre le sentier qui monte à Mont-de-Galié, puis celui qui rejoint le GR. Aller jusqu'à Notre-Dame-de-Bien et redescendre par Lourde. "
+  },
+  {
+    "id": "17ed9d0e-a257-43c1-a505-f65aaabdfc0b",
+    "name": "Pic de l'Oudérou",
+    "lat": 42.899426,
+    "lng": 0.615397,
+    "r": [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    "note": "Agréable balade depuis Binos. On monte dans le village puis on prend à gauche. Le début est raide mais ensuite c'est plus facile. Pas mal de vues ouvertes dans la montée. Il faut tourner à droite lorsqu'on voit le col. Là, la vue s'ouvre. Puis on monte au sommet. On peut le traverser et descendre par la Rouère de Binos, jolie arête. Une boucle est possible pour revenir à Binos. Le sentier peut être un peu perdu à la fin, être vigilant."
+  },
+  {
+    "id": "7d68d94c-4828-4548-9da2-daffc217e479",
+    "name": "Calem",
+    "lat": 42.97831,
+    "lng": 0.705871,
+    "r": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "note": "Calem depuis Moncaup : la balade devient vraiment agréable une fois qu'on est sortis des bois qui surplombent le village. Très curieuse végétation de pins sur la lherzolite. Le sommet n'est pas fou, avec la piste qui arrive (table de pique-nique). Mais il y a un petit ressaut plus bas très joli, à l'esthétique nipponisante. Parfois des vaches cependant qui entravent le repos par leurs bouses et leurs déambulations."
+  },
+  {
+    "id": "c39f71fb-4648-4fb1-b3ff-f1d1ccc1111f",
+    "name": "Saut de Molieres",
+    "lat": 42.626653,
+    "lng": 0.763208,
+    "r": [
+      1,
+      4,
+      1,
+      3,
+      1,
+      4
+    ],
+    "note": "Agréable balade rafraichissante en été. En se garant à l'Espitau de Vielha, on peut aller, par un chemin à plat puis en légère montée, jusqu'à la cascade du Saut de Molieres, très fraîche et qui coule bien même en août. Il y a de nombreux endroits pour se poser tranquille en bord de rivière. "
+  },
+  {
+    "id": "fc183c21-2b78-4abc-9e87-df19670c2a8e",
+    "name": "Tuc de Molieres",
+    "lat": 42.626924,
+    "lng": 0.763048,
+    "r": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "note": "Un 3000 accessible. Balade depuis l'Espitau de Vielha, d'abord à plat, puis, après la cascade, uniquement dans des portions casse-pattes et de la rocaille. Très beau et sauvage tout du long. Les derniers mètres avant le col de Molieres sont vraiment techniques et demandent un peu d'escalade, ne pas y aller avec n'importe qui !"
+  },
+  {
+    "id": "36db4561-3b7d-44fe-80b4-d506380df15d",
+    "name": "Circuit des houx et d'Herbe Soulette",
+    "lat": 42.892123,
+    "lng": 0.886955,
+    "r": [
+      3,
+      4,
+      2,
+      3,
+      3,
+      3
+    ],
+    "note": "Depuis le parking au bout de la route forestière de Rouech, suivre les panneaux indiqués \"itinéraire de découverte\". Cela fait une belle boucle d'environ 4h, sans se presser. Si on monte en commençant par Herbe Soulette, on passe ensuite sous le massif de la Calabasse et on rejoint le bois du Taus (plein de houx rouges en arbres, très beau et surprenant), puis on atteint un vallon avec des cabanes éparses avant de redescendre. Itinéraire varié et très beau."
+  },
+  {
+    "id": "pain-de-sucre-vignaut",
+    "name": "Pain de Sucre depuis Vignaut",
+    "lat": 43.01445,
+    "lng": 0.70833,
+    "r": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "note": "Curieuse et très variée balade, très adaptée l'hiver lorsque les arbres ont perdu leurs feuilles, pour profiter des vues.\n\nPartir de Vignaut, tourner à gauche en haut et aller aux ruines du col des Bernets. Traverser les champs, aller jusqu'au champ en C sur la carte. Au bout du champ (vers la droite quand on débouche, pas vers Payssous), il y a un petit sentier qui part à gauche, au début entouré par les ronces. Le suivre. Il contourne le premier pic (que l'on peut aussi choisir d'escalader dans la broussaille), puis mène facilement jusqu'au deuxième, le pic de Bedat (jolie vue au sommet), enfin passe à gauche du troisième pour monter au Pain de Sucre.\n\nEn contrebas à gauche du Pain de Sucre, il y a un gouffre remarquable (attention!). Revenir par la même route."
+  }
+]
