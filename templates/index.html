@@ -1,186 +1,20 @@
-{% extends "base.html" %}
-
-{% block content %}
-{% set tartinades = get_section(path="tartinades/_index.md") %}
-{% set aperitif = get_section(path="autres-mets-daperitif/_index.md") %}
-{% set cocotte = get_section(path="plats-complets-en-cocotte/_index.md") %}
-{% set viande = get_section(path="plats-de-viande/_index.md") %}
-{% set poisson = get_section(path="plats-de-poisson/_index.md") %}
-{% set vegetarien = get_section(path="plats-vegetariens/_index.md") %}
-{% set accompagnements = get_section(path="accompagnements/_index.md") %}
-{% set soupes = get_section(path="soupes/_index.md") %}
-{% set purees = get_section(path="purees/_index.md") %}
-{% set sauces = get_section(path="sauces/_index.md") %}
-{% set marinades = get_section(path="marinades-et-condiments/_index.md") %}
-{% set gateaux = get_section(path="gateaux/_index.md") %}
-{% set desserts = get_section(path="autres-desserts/_index.md") %}
-{% set methodes = get_section(path="methodes-et-inclassables/_index.md") %}
-{% set atester = get_section(path="a-tester/_index.md") %}
-
-{% set all_pages = 
-    tartinades.pages
-    | concat(with=aperitif.pages)
-    | concat(with=cocotte.pages)
-    | concat(with=viande.pages)
-    | concat(with=poisson.pages)
-    | concat(with=vegetarien.pages)
-    | concat(with=accompagnements.pages)
-    | concat(with=soupes.pages)
-    | concat(with=purees.pages)
-    | concat(with=sauces.pages)
-    | concat(with=marinades.pages)
-    | concat(with=gateaux.pages)
-    | concat(with=desserts.pages)
-    | concat(with=methodes.pages)
-%}
-
-{% set total =
-    tartinades.pages | length +
-    aperitif.pages | length +
-    cocotte.pages | length +
-    viande.pages | length +
-    poisson.pages | length +
-    vegetarien.pages | length +
-    accompagnements.pages | length +
-    soupes.pages | length +
-    purees.pages | length +
-    sauces.pages | length +
-    marinades.pages | length +
-    gateaux.pages | length +
-    desserts.pages | length +
-    methodes.pages | length
-%}
-
-<h1 class="compteur">{{ total }} fiches recettes patiemment rédigées</h1>
-
-<input type="text" id="search" placeholder="Rechercher un ingrédient...">
-<ul id="results"></ul>
-
-<script>
-let index = [];
-
-fetch("/search_index.fr.json")
-  .then(res => res.json())
-  .then(data => {
-    index = data;
-    console.log("Index chargé :", index.length);
-  });
-
-document.getElementById("search").addEventListener("input", function() {
-  const query = this.value.toLowerCase();
-  const results = document.getElementById("results");
-  results.innerHTML = "";
-
-  if (!query || index.length === 0) return;
-
-  index.forEach(page => {
-    if (
-      (page.content && page.content.toLowerCase().includes(query)) ||
-      (page.title && page.title.toLowerCase().includes(query))
-    ) {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = page.url;
-      a.textContent = page.title;
-
-      li.appendChild(a);
-      results.appendChild(li);
-    }
-  });
-});
+{% extends "livre.html" %}
+{% block catalogue %}
+<script type="application/json" id="catalogue">
+[
+{% for entry in config.extra.slim_menu %}
+{% set dossier = entry.url | trim_start_matches(pat="/") %}
+{% set rubrique = get_section(path=dossier ~ "_index.md") %}
+{"name":{{entry.name | json_encode | safe}},"url":{{entry.url | json_encode | safe}},
+"index":{{load_data(path="content/" ~ dossier ~ "_index.md",format="plain") | json_encode | replace(from="<",to="\u003c") | safe}},
+"items":[
+{% for rec in rubrique.pages %}
+{"title":{{rec.title | json_encode | replace(from="<",to="\u003c") | safe}},
+"url":{{rec.path | json_encode | safe}},"path":{{rec.relative_path | json_encode | safe}},
+"date":{{rec.date | json_encode | safe}},"seasons":{{rec.taxonomies.saisons | default(value=[]) | json_encode | safe}},
+"md":{{load_data(path="content/" ~ rec.relative_path,format="plain") | json_encode | replace(from="<",to="\u003c") | safe}},
+"html":{{rec.content | json_encode | replace(from="<",to="\u003c") | safe}}}{% if not loop.last %},{% endif %}
+{% endfor %}]}{% if not loop.last %},{% endif %}
+{% endfor %}]
 </script>
-
-<ul id="recettes-saisons-seules" style="display: none;">
-  {% for page in all_pages %}
-    {% if page.taxonomies and page.taxonomies.saisons and page.taxonomies.saisons | length == 1 %}
-      <li
-        data-saison="{{ page.taxonomies.saisons[0] }}"
-        data-url="{{ page.permalink | safe }}"
-        data-title="{{ page.title }}"
-      ></li>
-    {% endif %}
-  {% endfor %}
-</ul>
-
-<section id="suggestion-saison">
-  <p id="suggestion-phrase"></p>
-  <p id="suggestion-recette"></p>
-</section>
-
-<script>
-(function () {
-  const month = new Date().getMonth() + 1;
-
-  let saisonCode = "";
-  let saisonTexte = "";
-
-  if (month >= 4 && month <= 6) {
-    saisonCode = "printemps";
-    saisonTexte = "le printemps";
-  } else if (month >= 7 && month <= 9) {
-    saisonCode = "ete";
-    saisonTexte = "l'été";
-  } else if (month >= 10 && month <= 12) {
-    saisonCode = "automne";
-    saisonTexte = "l'automne";
-  } else {
-    saisonCode = "hiver";
-    saisonTexte = "l'hiver";
-  }
-
-  const items = Array.from(document.querySelectorAll("#recettes-saisons-seules li"));
-  const recettes = items
-    .filter(item => item.dataset.saison === saisonCode)
-    .map(item => ({
-      url: item.dataset.url,
-      title: item.dataset.title
-    }));
-
-  const phrase = document.getElementById("suggestion-phrase");
-  const recette = document.getElementById("suggestion-recette");
-
-  phrase.textContent = "C'est " + saisonTexte + ", pourquoi ne pas cuisiner... ?";
-
-  if (recettes.length === 0) {
-    recette.textContent = "Aucune recette de saison seule n'est disponible pour le moment.";
-    return;
-  }
-
-  const choix = recettes[Math.floor(Math.random() * recettes.length)];
-  recette.innerHTML = '<a href="' + choix.url + '">' + choix.title + '</a>';
-})();
-</script>
-
-<section>
-  <h2 class="titre-saisons">Recettes par saison</h2>
-
-  <p>
-    <strong>Printemps :</strong>
-    <a href="/saisons/printemps/">tout</a>,
-    <a href="/saisons/printemps/?mode=proches">saisons proches</a>,
-    <a href="/saisons/printemps/?mode=seule">saison seule</a>
-  </p>
-
-  <p>
-    <strong>Été :</strong>
-    <a href="/saisons/ete/">tout</a>,
-    <a href="/saisons/ete/?mode=proches">saisons proches</a>,
-    <a href="/saisons/ete/?mode=seule">saison seule</a>
-  </p>
-
-  <p>
-    <strong>Automne :</strong>
-    <a href="/saisons/automne/">tout</a>,
-    <a href="/saisons/automne/?mode=proches">saisons proches</a>,
-    <a href="/saisons/automne/?mode=seule">saison seule</a>
-  </p>
-
-  <p>
-    <strong>Hiver :</strong>
-    <a href="/saisons/hiver/">tout</a>,
-    <a href="/saisons/hiver/?mode=proches">saisons proches</a>,
-    <a href="/saisons/hiver/?mode=seule">saison seule</a>
-  </p>
-</section>
-
-{% endblock content %}
+{% endblock %}

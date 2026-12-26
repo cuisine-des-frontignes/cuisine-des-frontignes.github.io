@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page %}{{page.title}} · {% elif section and section.title %}{{section.title}} · {% endif %}Cuisine des Frontignes</title>
+<link rel="stylesheet" href="/livre/style.css">
+<link rel="stylesheet" href="/livre/art.css">
+</head>
+<body>
+<div id="app">
+<header><a href="/"><h1>Cuisine des Frontignes</h1></a></header>
+<main>{% if page %}<h2>{{page.title}}</h2>{{page.content | safe}}
+{% elif section and section.title %}<h2>{{section.title}}</h2>{% for item in section.pages %}<a href="{{item.path}}">{{item.title}}</a><br>{% endfor %}
+{% else %}{% for entry in config.extra.slim_menu %}<a href="{{entry.url}}">{{entry.name}}</a><br>{% endfor %}{% endif %}</main>
+</div>
+{% block catalogue %}{% endblock %}
+<script src="/livre/app.js" defer></script>
+</body></html>
