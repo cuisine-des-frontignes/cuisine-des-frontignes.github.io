@@ -6,7 +6,7 @@ date  = 2026-11-14
 saisons = ["printemps", "ete", "automne", "hiver"]
 +++
 
-Méthode conseillée par P&P et éprouvée par Laura. Plus simple quand on doit préparer à l'avance notamment.
+Méthode conseillée par P&P et éprouvée par Laura. Plus simple quand on doit préparer à l'avance notamment. Temps adapté à des magrets moyens de l'ordre de 400g : ajuster en fonction du poids réel. 
 
 Saler les magrets en avance. Quadriller la peau des magrets. Dégraisser légèrement sur les côtés si nécessaire.
 

@@ -8,7 +8,7 @@ saisons = ["hiver"]
 
 **La veille**
 
-Peler **6 carottes**, **4 échalotes** et **2 oignons**, et les couper en petits bouts. Faire revenir **150g de lardons** dans la cocotte, puis oignons et échalotes, puis carottes en plus. Laisser ramollir et réserver.
+Peler **6 carottes**, **4 échalotes** et **2 oignons**, et les couper en petits bouts. Si l'on en a, ajouter **2 branches de céleri** hachées est un plus. Faire revenir **150g de lardons** (idéalement, assez maigres, sinon le plat tend à être trop gras) dans la cocotte, puis oignons et échalotes, puis carottes en plus. Laisser ramollir et réserver.
 
 Faire dorer **1,2 kg de bœuf à daube** (idéalement des joues de boeuf) de tous côtés dans la cocotte. Singer à la fin. Ajouter les légumes. Mettre le feu le plus doux possible avec réducteur de feu, verser **une bouteille de vin rouge** (mon habitude : civée des galets d'Estezargues, et pour avoir testé, c'est meilleur qu'avec un vin moins bon, on sent la différence) et ajouter ensuite **4 feuilles de laurier** et **3 branches de thym**. Remuer.
 
