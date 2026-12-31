@@ -12,10 +12,9 @@ date = 2026-03-04
 - sel de Maldon, et sel de Maldon fumé
 - miso : voir Régal HS32, p. 10
 - le curry japonais que j'ai toujours dans le placard, recette avec du poulet :  : voir Régal HS32, p. 27
-- faire un praliné maison 
 
 **Plats**
-- Soupe de lentilles grecque améliorée avec feta (Feta p.84) : à noter, pas mal !
+- Soupe de lentilles grecque améliorée avec feta (Feta p.84) : à twister, en l'état pas mal mais trop neutre
 - saumon grillé, miel et pistache : https://www.papillesetpupilles.fr/2021/08/filet-de-saumon-grille-au-four-miel-et-pistaches.html/ 
 - vittello tonnato, plat très bizarre au veau et thon (Régal 133, p.54)
 - dhal de lentilles, lait de coco, légumes (Régal 127, p.75)
@@ -46,3 +45,4 @@ date = 2026-03-04
 - ananas roti au four, sirop au miel épicé, Régal 134, p.100
 - pour accompagner un dessert ou une glace, on peut faire des petits bouts durcis de caramel de sirop d'érable, en le mettant juste sur une plaque avec du papier sulfurisé au four
 - fudge au praliné (gâteau à base de ganache au chocolat) : voir Régal HS32, p. 74
+- faire un praliné maison
