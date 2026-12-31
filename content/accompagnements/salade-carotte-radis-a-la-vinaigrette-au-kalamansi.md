@@ -8,4 +8,4 @@ saisons = ["printemps","ete","automne","hiver"]
 
 Un bon accompagnement pour des boulettes, des œufs ou autre chose, qui présente bien, est frais, acide et croquant.
 
-Mettre de la **salade** (idéalement, de la salade mêlée) dans une assiette. Recouvrir de lanières de **carottes** découpées grâce à l'économe fin. Ajouter des rondelles de **radis** faites à la mandoline, puis des **graines de lin**. Mettre enfin de la **fleur de sel** et arroser de vinaigre de kalamansi.
+Mettre de la **salade** (idéalement, de la salade mêlée) dans une assiette. Recouvrir de lanières de **carottes** découpées grâce à l'économe fin. Ajouter des rondelles de **radis** faites à la mandoline, puis des **graines de lin**. Mettre enfin de la **fleur de sel** et arroser de vinaigrette au kalamansi.
