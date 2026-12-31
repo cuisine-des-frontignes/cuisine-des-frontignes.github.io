@@ -1,12 +1,12 @@
 +++
 title = "Boulettes patates-thon"
-date  = 2026-04-13
+date = 2026-04-13
 
 [taxonomies]
-saisons = ["printemps", "ete", "automne", "hiver"]
+saisons = ["printemps","ete","automne","hiver"]
 +++
 
-Faire cuire environ **600g de patates** à l'eau, faire sécher une fois égouttées sur le feu, puis écraser grossièrement (pas au presse-purées) et réserver.
+Faire cuire environ **500g de patates** à l'eau, faire sécher une fois égouttées sur le feu, puis écraser grossièrement (pas au presse-purées) et réserver.
 
 Dans un saladier, les mélanger avec **250g de thon égoutté** (2 boîtes Santa Catarina), **2 petits oeufs**, **environ 40g de parmesan**, **une bonne cuillère à café de moutarde**, **une échalote** ciselée, environ **4 cuillères à soupe de chapelure**, **une pincée de piment d'Espelette**, des **herbes**, beaucoup de sel et un peu de poivre.
 
@@ -17,3 +17,5 @@ Les faire frire à la poêle dans une bonne quantité d'huile supportant la frit
 A manger avec quelque chose de frais : sauce blanche au Delta, salade, vinaigrette, radis, etc.
 
 Ce n'est pas le plat du siècle mais c'est bon, bien nourrissant et les enfants le mangent !
+
+Cette quantité est adaptée pour trois adultes.
