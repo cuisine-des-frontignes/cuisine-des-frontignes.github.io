@@ -91,7 +91,7 @@ function move(path,replace=false){
  draw();scrollTo(0,0)
 }
 function header(){
- return '<header><div class="wrap row"><a class="brand" href="'+href('/')+'"><span class="art logo"></span><div><h1>'+title+'</h1><p class="tagline">Bibliothèque culinaire privée</p></div></a><div class="controls">'+(offline?'<small>Hors ligne</small>':'<button id="manage" class="icon" title="Gestion des recettes" aria-label="Gestion des recettes">'+ico('more')+'</button>')+'</div></div></header>'
+ return '<header><div class="wrap row"><a class="brand" href="'+href('/')+'"><span class="art logo"></span><div><h1>'+title+'</h1><p class="tagline">Bibliothèque culinaire privée</p></div></a><div class="siblings" role="navigation" aria-label="Autres sites"><a href="https://cuisine-des-frontignes.github.io/balades/">Balades</a><span aria-hidden="true">·</span><a href="https://cuisine-des-frontignes.github.io/baignades/">Baignades</a></div><div class="controls">'+(offline?'<small>Hors ligne</small>':'<button id="manage" class="icon" title="Gestion des recettes" aria-label="Gestion des recettes">'+ico('more')+'</button>')+'</div></div></header>'
 }
 const crumbs=(tail='')=>'<nav class="crumb"><a href="'+href('/')+'">Accueil</a>'+ico('right')+tail+'</nav>';
 const when=r=>r.seasons.length===4?'Toute l’année':r.seasons.map(s=>seasons[s]).join(' · ');
