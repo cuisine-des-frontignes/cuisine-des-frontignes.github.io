@@ -98,9 +98,11 @@ const when=r=>r.seasons.length===4?'Toute l’année':r.seasons.map(s=>seasons[s
 function rows(items,showCat=false){
  return items.length?items.slice().sort(alpha).map(r=>'<a class="recipeLink" href="'+href(r.url)+'"><span>'+esc(r.title)+'</span><span>'+esc(showCat?name(r.cat):when(r))+'</span>'+ico('right')+'</a>').join(''):'<p class="empty">Aucune fiche ne correspond à cette sélection.</p>'
 }
+// Ordre visuel uniquement, les indices des illustrations restent stables.
+const homeOrder=[14,0,1, 2,3,4, 5,8,7, 6,9,10, 11,12,13];
 function home(params){
  const full=params.get('dans')==='texte',q=params.get('q')||'';
- return '<div class="search"><div class="field">'+ico('search')+'<input id="query" type="search" aria-label="Rechercher une recette" value="'+esc(q)+'"><div class="choice"><button data-mode="titre" aria-pressed="'+!full+'">Titres</button><button data-mode="texte" aria-pressed="'+full+'">Texte intégral</button></div></div></div><div id="results"></div><section id="browse"><div class="row intro"><h2>Les rubriques</h2><p class="count">'+total+' fiches recettes patiemment rédigées</p></div><div class="sections">'+data.map((c,i)=>'<a class="tile" href="'+href(c.url)+'">'+pic(i)+esc(name(i))+ico('right')+'</a>').join('')+'</div><div class="links"><a class="pill" href="'+href('/saisons/')+'">'+ico('leaf')+' Recettes par saison</a>'+keys.map(k=>'<a class="chip" href="'+href('/saisons/'+k+'/')+'">'+seasons[k]+'</a>').join('')+'</div></section>'
+ return '<div class="search"><div class="field">'+ico('search')+'<input id="query" type="search" aria-label="Rechercher une recette" value="'+esc(q)+'"><div class="choice"><button data-mode="titre" aria-pressed="'+!full+'">Titres</button><button data-mode="texte" aria-pressed="'+full+'">Texte intégral</button></div></div></div><div id="results"></div><section id="browse"><div class="row intro"><h2>Les rubriques</h2><p class="count">'+total+' fiches recettes patiemment rédigées</p></div><div class="sections">'+homeOrder.map(i=>'<a class="tile" href="'+href(data[i].url)+'">'+pic(i)+esc(name(i))+ico('right')+'</a>').join('')+'</div><div class="links"><a class="pill" href="'+href('/saisons/')+'">'+ico('leaf')+' Recettes par saison</a>'+keys.map(k=>'<a class="chip" href="'+href('/saisons/'+k+'/')+'">'+seasons[k]+'</a>').join('')+'</div></section>'
 }
 function search(){
  const input=$('#query'),full=$('[data-mode="texte"]').getAttribute('aria-pressed')==='true';

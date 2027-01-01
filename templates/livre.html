@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page %}{{page.title}} · {% elif section and section.title %}{{section.title}} · {% endif %}Cuisine des Frontignes</title>
-<link rel="stylesheet" href="/livre/style.css?v=20270101">
+<link rel="stylesheet" href="/livre/style.css?v=20270101b">
 <link rel="stylesheet" href="/livre/art.css?v=20270101">
 </head>
 <body>
@@ -13,5 +13,5 @@
 {% else %}{% for entry in config.extra.slim_menu %}<a href="{{entry.url}}">{{entry.name}}</a><br>{% endfor %}{% endif %}</main>
 </div>
 {% block catalogue %}{% endblock %}
-<script src="/livre/app.js?v=20270101" defer></script>
+<script src="/livre/app.js?v=20270101b" defer></script>
 </body></html>
