@@ -27,7 +27,7 @@ date = 2026-03-04
 - feta croustillante (Feta p.21)
 - Pitas fourrées à la feta (Ibrik p. 42-43)
 - fleur d'oignon en tempura (Régal 133, p.22)
-- légumes glacés, notamment carottes (Régal 133, p.94)
+- légumes glacés, autre que carottes : bien réussi pour les carottes, à adapter
 
 **Condiments/tartinades**
 - sauce au poivre vert : voir Régal HS32, p. 60 + faire d'autres recherches, apparemment c'est un classique
